@@ -15,6 +15,8 @@ import "../css/cards.css";
 import "../css/lab.css";
 import "../css/responsive.css";
 
+import Script from "next/script";
+
 export const metadata = {
   title: "zero to tech",
   description: "个人主页 + 文字实验室",
@@ -29,6 +31,18 @@ export default function RootLayout({ children }) {
             <main className="page-content">{children}</main>
           </div>
         </div>
+
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=GTM-NSFHSDKV"
+          strategy="afterInteractive"
+        />
+        <Script id="ga-init" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'GTM-NSFHSDKV');
+        `}</Script>
+
       </body>
     </html>
   );
