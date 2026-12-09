@@ -52,12 +52,12 @@ jobs:
           ssh "$server" bash -se -- "$GITHUB_SHA" <<'UBUNTU'
             cd ~/zero-to-tech
             commit=$1
-            git fetch origin main
+            git fetch origin master
             if [ "$(git rev-parse FETCH_HEAD)" != "$commit" ]; then
-              echo "main 已有新的提交，请查看最新一次推送的发布结果"
+              echo "master 已有新的提交，请查看最新一次推送的发布结果"
               exit 1
             fi
-            test "$(git branch --show-current)" = main
+            test "$(git branch --show-current)" = master
             git diff --quiet HEAD --
             git merge --ff-only "$commit"
             test "$(git rev-parse HEAD)" = "$commit"
