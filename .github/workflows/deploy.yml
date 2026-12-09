@@ -65,7 +65,7 @@ jobs:
             backend/.venv/bin/pip install -r backend/requirements.txt
             sudo -n /usr/bin/systemctl restart zero-backend
             curl -fsS --retry 10 --retry-connrefused --retry-delay 1 \
-              http://localhost:8000/api/profile -o /dev/null
+              http://127.0.0.1:8000/api/profile -o /dev/null
           UBUNTU
 
       - name: 上传前端构建产物
